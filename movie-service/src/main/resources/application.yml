@@ -1,0 +1,56 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: movie-service
+
+    #----------------redis
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+  #--------import---------
+  config:
+    import:
+      "classpath:application-secret.yml"
+
+    #----------------redis
+  data:
+    redis:
+       host: localhost
+       port: 6379
+
+#       kafka
+  Kafka:
+    bootstrap-servers: localhost:9092
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/bookmypay
+#    username: ashish
+#    password: root
+#
+#jwt:
+#  secret: VGhpc0lzQVN1cGVyU2VjcmV0S2V5Rm9ySldUQXV0aGVudGljYXRpb24xMjM0NQ==
+
+#------------------or----------------
+
+#  spring:
+#    config:
+#      import: optional:application-secret.yml
+
+#-----------------or----------------
+
+#  spring:
+#    config:
+#      import: "classpath:application-secret.yml"
+
+
+
+
+# this to register this servivce at eureka
+eureka:
+  client:
+    service-url:
+      defaultZone:
+        http://localhost:8761/eureka

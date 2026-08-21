@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: common-security
+
+  config:
+    import:
+      "classpath:application-secret.yml"

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <modelVersion>4.0.0</modelVersion>
+<!--we changed version from 0.0.1 snapshot to 1.0.0-->
+<!--    we are goint to use it as a dependency in every service-->
+<!--    to make it stable and distinguish...next can be 2.0.0 or any thing-->
+<!--    0.0.1 is default version so change to avoid confusion-->
+
+    <groupId>org.bookmypay</groupId>
+    <artifactId>common-security</artifactId>
+    <version>1.0.0</version>
+
+    <name>common-security</name>
+
+    <properties>
+        <java.version>21</java.version>
+    </properties>
+
+<!-- annotation proccessor path-"Maven, actually execute Lombok during compilation-->
+<!--    Maven Build Configuration-->
+<!--    More specifically:       -->
+<!--    Maven Compiler Plugin configuration with Annotation Processor configuration-->
+    <build>
+
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>1.18.38</version>
+                        </path>
+                    </annotationProcessorPaths>
+
+                </configuration>
+
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+
+
+    <dependencies>
+
+
+        <!-- Spring Security -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+            <version>3.5.5</version>
+        </dependency>
+
+
+        <!-- Spring Web (Filter, HttpServletRequest etc.) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <version>3.5.5</version>
+        </dependency>
+
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.38</version>
+            <scope>provided</scope>
+        </dependency>
+
+
+        <!-- Servlet API -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.1.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+
+    </dependencies>
+
+
+</project>

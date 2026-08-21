@@ -1,0 +1,43 @@
+
+
+
+server:
+  port: 8080
+
+
+spring:
+  application:
+    name: api-gateway
+
+  config:
+    import:
+      "classpath:application-secret.yml"
+
+  cloud:
+    gateway:
+      routes:
+#------------this user service-----------
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/users/**
+
+#------------this payment service-----------
+
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+              - Path=/payments/**
+
+#------------this movie service-----------
+        - id: movie-service
+          uri: lb://movie-service
+          predicates:
+            - Path=/movies/**
+#------------this notification service-----------
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka

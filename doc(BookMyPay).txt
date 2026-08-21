@@ -1,0 +1,42 @@
+=================================== Project Name : BookMyPay =========================================
+
+BookMyPay V1
+│
+├── User Service
+├── Eureka
+├── Gateway
+├── OpenFeign
+│
+BookMyPay V2
+│
+├── JWT
+├── Redis
+├── Docker
+│
+BookMyPay V3
+│
+├── Kafka
+├── Notifications
+├── Saga
+│
+BookMyPay V4
+│
+├── Prometheus
+├── Grafana
+├── Jaeger
+│
+BookMyPay V5
+│
+├── Kubernetes
+├── Config Server
+├── Resilience4j
+│
+BookMyPay V6
+│
+├── GitHub Actions
+├── Docker Hub
+├── AWS
+│
+BookMyPay V7
+│
+└── Complete Production-Level Architecture

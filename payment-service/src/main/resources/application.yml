@@ -1,0 +1,66 @@
+server:
+  port: 8082
+
+
+spring:
+
+  application:
+    name: payment-service
+
+
+  config:
+    import:
+      "classpath:application-secret.yml"
+
+#----------------------kafka-----------------
+  Kafka:
+#    where kafka is running
+    bootstrap-servers: localhost:9092
+#This section contains configuration specifically for your Kafka consumer.
+    consumer:
+#      if payment service has multiple instance so all instance belong to same group
+#      only ONE instance processes a message.  No duplicate payment.
+#      identifier for the consumer group.
+      group-id: payment-group
+
+#  If Payment Service starts later, it can still read old messages.
+#      If this consumer group has no previously stored offset, where should I start reading?
+#      Start from the earliest available message.
+      auto-offset-reset: earliest
+
+
+#       Kafka messages have: key + value
+#      Kafka stores/transmits these as bytes.
+#      Your application needs to convert the bytes back into Java objects. That's what a deserializer does.
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      This one is for the message value.
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+      properties:
+#        This tells Spring Kafka's JsonDeserializer which Java packages it is allowed to deserialize into.
+        spring.json.trusted.packages: "*"
+#        * means all
+#        best is instead of * use This "org.bookmypay.commonevents.event"
+
+
+
+  jpa:
+
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+
+      hibernate:
+        format_sql: true
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone:
+        http://localhost:8761/eureka
+
+

@@ -1,0 +1,12 @@
+# IDE
+.idea/
+
+#Maven
+**/target/
+**/build/
+
+#Logs
+*.log
+
+# Secret config files
+**/src/main/resources/application-secret.yml
