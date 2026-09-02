@@ -3,8 +3,7 @@ package org.bookmypay.movieservice.repository;
 
 
 import jakarta.persistence.LockModeType;
-import org.bookmypay.movieservice.controller.SeatStatus;
-import org.bookmypay.movieservice.entity.Movie;
+import org.bookmypay.movieservice.dto.SeatStatus;
 import org.bookmypay.movieservice.entity.Seat;
 
 

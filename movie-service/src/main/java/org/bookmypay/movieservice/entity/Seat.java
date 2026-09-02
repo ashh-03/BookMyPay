@@ -5,7 +5,7 @@ package org.bookmypay.movieservice.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.bookmypay.movieservice.controller.SeatStatus;
+import org.bookmypay.movieservice.dto.SeatStatus;
 
 import java.time.LocalDateTime;
 

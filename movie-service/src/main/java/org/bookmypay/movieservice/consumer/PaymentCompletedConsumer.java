@@ -3,8 +3,10 @@ package org.bookmypay.movieservice.consumer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.bookmypay.commonevents.events.PaymentCompletedEvent;
+import org.bookmypay.commonevents.events.PaymentRefundRequiredEvent;
 import org.bookmypay.movieservice.service.ReservationService;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -13,6 +15,9 @@ import org.springframework.stereotype.Component;
 public class PaymentCompletedConsumer {
 
     private final ReservationService reservationService;
+
+    private final KafkaTemplate<String, PaymentRefundRequiredEvent>
+            kafkaTemplate;
 
 
     @KafkaListener(
@@ -23,16 +28,45 @@ public class PaymentCompletedConsumer {
             PaymentCompletedEvent event
     ) {
 
-        log.info(
-                "Payment successful for reservation {}",
-                event.getReservationId()
-        );
+        boolean confirmed =
+                reservationService.confirmReservation(
+                        event.getReservationId()
+                );
 
 
-        reservationService.confirmReservation(
-                event.getReservationId()
-        );
+        if (!confirmed) {
 
+            PaymentRefundRequiredEvent refundEvent =
+
+                    PaymentRefundRequiredEvent.builder()
+
+                            .paymentId(
+                                    event.getPaymentId()
+                            )
+
+                            .reservationId(
+                                    event.getReservationId()
+                            )
+
+                            .userId(
+                                    event.getUserId()
+                            )
+
+                            .amount(
+                                    event.getAmount()
+                            )
+
+                            .reason(
+                                    "Reservation expired before payment confirmation"
+                            )
+
+                            .build();
+
+
+            kafkaTemplate.send(
+                    "payment-refund-required",
+                    refundEvent
+            );
+        }
     }
-
 }

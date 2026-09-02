@@ -5,7 +5,7 @@ package org.bookmypay.movieservice.service;
 
 import lombok.RequiredArgsConstructor;
 
-import org.bookmypay.movieservice.controller.SeatStatus;
+import org.bookmypay.movieservice.dto.SeatStatus;
 import org.bookmypay.movieservice.dto.ReservationResponse;
 import org.bookmypay.movieservice.dto.SeatLockRequest;
 import org.bookmypay.movieservice.dto.SeatResponse;
@@ -19,7 +19,6 @@ import org.bookmypay.movieservice.repository.MovieRepository;
 import org.bookmypay.movieservice.repository.SeatRepository;
 
 
-import org.bookmypay.movieservice.util.LockKeyUtil;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -179,7 +178,7 @@ public class SeatService {
 
             }
 
-
+//--------------this saveAll is not neccessary because we already using @transactional which does dirty checking......
 
             seatRepository.saveAll(
                     seats

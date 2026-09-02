@@ -1,7 +1,7 @@
 package org.bookmypay.movieservice.scheduler;
 
 import lombok.RequiredArgsConstructor;
-import org.bookmypay.movieservice.controller.SeatStatus;
+import org.bookmypay.movieservice.dto.SeatStatus;
 import org.bookmypay.movieservice.entity.Seat;
 import org.bookmypay.movieservice.repository.SeatRepository;
 import org.springframework.scheduling.annotation.Scheduled;

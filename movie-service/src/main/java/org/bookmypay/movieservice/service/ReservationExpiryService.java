@@ -2,22 +2,17 @@ package org.bookmypay.movieservice.service;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.bookmypay.movieservice.controller.SeatStatus;
+import org.bookmypay.movieservice.dto.SeatStatus;
 import org.bookmypay.movieservice.entity.Reservation;
 import org.bookmypay.movieservice.entity.ReservationStatus;
 import org.bookmypay.movieservice.entity.Seat;
-import org.bookmypay.movieservice.exception.BookingConflictException;
 import org.bookmypay.movieservice.repository.ReservationRepository;
 import org.bookmypay.movieservice.repository.SeatRepository;
-import org.bookmypay.movieservice.util.LockKeyUtil;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
-import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor

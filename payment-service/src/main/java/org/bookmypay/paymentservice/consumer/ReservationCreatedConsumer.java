@@ -2,6 +2,8 @@ package org.bookmypay.paymentservice.consumer;
 
 
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -16,6 +18,7 @@ import org.springframework.stereotype.Component;
 public class ReservationCreatedConsumer {
 
     private final PaymentService paymentService;
+    private final ObjectMapper objectMapper;
 
 //    Create a Kafka consumer for the reservation-created topic,
 //    and make this consumer part of the payment-group consumer group.
@@ -24,10 +27,35 @@ public class ReservationCreatedConsumer {
             groupId = "payment-group"
     )
     public void consume(
-            ReservationCreatedEvent event
+            String payload
     ) {
 
-        paymentService.processPayment(event);
+        try {
+
+            ReservationCreatedEvent event =
+                    objectMapper.readValue(
+                            payload,
+                            ReservationCreatedEvent.class
+                    );
+
+
+            paymentService.processPayment(
+                    event
+            );
+
+
+        }catch (JsonProcessingException ex) {
+
+            log.error(
+                    "Failed to deserialize reservation event",
+                    ex
+            );
+
+            throw new RuntimeException(
+                    "Invalid reservation event",
+                    ex
+            );
+        }
 
 //        log.info(
 //                "Reservation Received : {}",

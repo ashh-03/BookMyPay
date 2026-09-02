@@ -4,7 +4,9 @@ package org.bookmypay.paymentservice.service;
 import lombok.RequiredArgsConstructor;
 
 import lombok.extern.slf4j.Slf4j;
+import org.bookmypay.commonevents.event.PaymentFailedEvent;
 import org.bookmypay.commonevents.events.PaymentCompletedEvent;
+import org.bookmypay.commonevents.events.PaymentRefundRequiredEvent;
 import org.bookmypay.commonevents.events.ReservationCreatedEvent;
 import org.bookmypay.paymentservice.dto.PaymentRequest;
 import org.bookmypay.paymentservice.entity.*;
@@ -27,7 +29,9 @@ public class PaymentService {
     private final PaymentRepository repository;
 
     private final KafkaTemplate<String, PaymentCompletedEvent>
-            kafkaTemplate;
+            successKafkaTemplate;
+    private final KafkaTemplate<String, PaymentFailedEvent>
+            failureKafkaTemplate;
 
 
     public Payment createPayment(
@@ -76,38 +80,85 @@ public class PaymentService {
         );
 
 
-        // Simulating successful payment
-
-        PaymentCompletedEvent paymentEvent =
-
-                PaymentCompletedEvent.builder()
-
-                        .paymentId(
-                                UUID.randomUUID().toString()
-                        )
-
-                        .reservationId(
-                                event.getReservationId()
-                        )
-
-                        .userId(
-                                event.getUserId()
-                        )
-
-                        .amount(
-                                500.0
-                        )
-
-                        .build();
+        String paymentId =
+                UUID.randomUUID().toString();
 
 
-        kafkaTemplate.send(
-                "payment-success",
-                paymentEvent
+        // For now we are simulating payment success
+        boolean paymentSuccessful = true;
+
+
+        if (paymentSuccessful) {
+
+            PaymentCompletedEvent paymentEvent =
+
+                    PaymentCompletedEvent.builder()
+
+                            .paymentId(paymentId)
+
+                            .reservationId(
+                                    event.getReservationId()
+                            )
+
+                            .userId(
+                                    event.getUserId()
+                            )
+
+                            .amount(500.0)
+
+                            .build();
+
+
+            successKafkaTemplate.send(
+                    "payment-success",
+                    paymentEvent
+            );
+
+        } else {
+
+            PaymentFailedEvent paymentEvent =
+
+                    PaymentFailedEvent.builder()
+
+                            .paymentId(paymentId)
+
+                            .reservationId(
+                                    event.getReservationId()
+                            )
+
+                            .userId(
+                                    event.getUserId()
+                            )
+
+                            .amount(500.0)
+
+                            .reason(
+                                    "Payment failed"
+                            )
+
+                            .build();
+
+
+            failureKafkaTemplate.send(
+                    "payment-failed",
+                    paymentEvent
+            );
+        }
+    }
+
+
+    public void refund(
+            PaymentRefundRequiredEvent event
+    ) {
+
+        log.info(
+                "Refunding payment {} for reservation {}. Amount: {}",
+                event.getPaymentId(),
+                event.getReservationId(),
+                event.getAmount()
         );
 
     }
-
 
 
 

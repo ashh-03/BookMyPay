@@ -1,4 +1,4 @@
-package org.bookmypay.movieservice.controller;
+package org.bookmypay.movieservice.dto;
 
 public enum SeatStatus {
 

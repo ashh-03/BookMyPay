@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 
 @RestController
-@RequestMapping("/seats")
+@RequestMapping("/movies/seats")
 @RequiredArgsConstructor
 public class SeatController {
 
